@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<title>Current Affairs Quiz</title>
+<style>
+body { font-family: Arial; margin: 20px; }
+.question { margin-bottom: 20px; }
+.correct { color: green; }
+.wrong { color: red; }
+button { margin: 5px; }
+</style>
+</head>
+
+<body>
+
+<h2>📚 Current Affairs Quiz (40 Questions)</h2>
+<div id="quiz"></div>
+<h3 id="score"></h3>
+
+<script>
+
+let score = 0;
+let attempted = 0;
+
+const quizData = [
+
+{q:"1. The Cabinet Committee on Economic Affairs approved two hydroelectric projects in which state?",options:["Sikkim","Arunachal Pradesh","Himachal Pradesh","Uttarakhand"],answer:1,exp:"Projects approved in Arunachal Pradesh."},
+
+{q:"2. Total cost of hydroelectric projects?",options:["₹35,000 crore","₹38,500 crore","₹40,175 crore","₹42,000 crore"],answer:2,exp:"Total cost ₹40,175 crore."},
+
+{q:"3. Capacity of Kalai-II Project?",options:["1000 MW","1100 MW","1200 MW","1250 MW"],answer:2,exp:"Capacity is 1200 MW."},
+
+{q:"4. Kamala project districts?",options:["Kamle, Kra Daadi, Kurung Kumey","Tawang, West Siang, Lohit","Anjaw, Lohit, Changlang","Papum Pare, Tirap"],answer:0,exp:"Correct districts mentioned."},
+
+{q:"5. NBS approved for which season?",options:["Rabi","Kharif","Zaid","Annual"],answer:1,exp:"Kharif 2026."},
+
+{q:"6. NBS budget?",options:["₹38,000 crore","₹40,500 crore","₹41,533.81 crore","₹43,200 crore"],answer:2,exp:"Exact allocation ₹41,533.81 crore."},
+
+{q:"7. Jaipur Metro Phase-II length?",options:["35 km","38 km","41 km","45 km"],answer:2,exp:"Length is 41 km."},
+
+{q:"8. Skills Outcomes Fund anchored by?",options:["NSDC","NITI Aayog","Finance Ministry","RBI"],answer:0,exp:"NSDC anchors it."},
+
+{q:"9. SOF fund amount?",options:["₹300 crore","₹450 crore","₹530 crore","₹600 crore"],answer:2,exp:"₹530 crore fund."},
+
+{q:"10. Report released by?",options:["RBI","Finance Ministry","NITI Aayog","SEBI"],answer:2,exp:"Released by NITI Aayog."},
+
+{q:"11. Women credit share?",options:["22%","24%","26%","30%"],answer:2,exp:"26% share."},
+
+{q:"12. COP33 under which framework?",options:["UNEP","UNFCCC","IPCC","WMO"],answer:1,exp:"UNFCCC framework."},
+
+{q:"13. India hosted which COP?",options:["COP6","COP7","COP8","COP9"],answer:2,exp:"India hosted COP8."},
+
+{q:"14. Doppler radar use?",options:["Soil testing","Policy making","Weather monitoring","Ocean mapping"],answer:2,exp:"Real-time weather monitoring."},
+
+{q:"15. Mission Mausam launched?",options:["2023","2024","2025","2026"],answer:2,exp:"Launched in 2025."},
+
+{q:"16. Aluminium Bharat by?",options:["CII","ALEMAI","FICCI","Mines Ministry"],answer:1,exp:"ALEMAI launched it."},
+
+{q:"17. Purpose of Aluminium Bharat?",options:["Promote imports","Boost manufacturing","Increase exports","Reduce tariffs"],answer:1,exp:"Focus on domestic manufacturing."},
+
+{q:"18. NTPC MoU partner?",options:["Siemens","GE","EDF","Toshiba"],answer:2,exp:"Électricité de France."},
+
+{q:"19. Nuclear tech used?",options:["PHWR","BWR","EPR","FBR"],answer:2,exp:"European Pressurised Reactor."},
+
+{q:"20. NTPC capacity?",options:["75 GW","82 GW","89 GW","95 GW"],answer:2,exp:"Around 89 GW."},
+
+{q:"21. ICAR task force purpose?",options:["Exports","Resilience","Reduce subsidy","Privatisation"],answer:1,exp:"Improve agricultural resilience."},
+
+{q:"22. DSR saves water?",options:["10–15%","15–20%","20–30%","30–40%"],answer:2,exp:"20–30% water saved."},
+
+{q:"23. India elected to ECOSOC bodies?",options:["1","2","3","4"],answer:2,exp:"Three bodies."},
+
+{q:"24. CSTD term?",options:["2025–28","2026–29","2027–30","2028–31"],answer:2,exp:"2027–2030."},
+
+{q:"25. MPC chaired by?",options:["Das","Patel","Malhotra","Rajan"],answer:2,exp:"Sanjay Malhotra."},
+
+{q:"26. Repo rate?",options:["5.00%","5.25%","5.50%","5.75%"],answer:1,exp:"Repo at 5.25%."},
+
+{q:"27. CRR?",options:["2.5%","3%","3.5%","4%"],answer:1,exp:"CRR is 3%."},
+
+{q:"28. GDP forecast?",options:["6.5%","6.7%","6.9%","7.1%"],answer:2,exp:"Revised to 6.9%."},
+
+{q:"29. CPI inflation?",options:["4.2%","4.4%","4.6%","4.8%"],answer:2,exp:"Projected 4.6%."},
+
+{q:"30. Nasscom Chairperson?",options:["Ravanan","UB Pravin Rao","Parekh","Gurnani"],answer:1,exp:"UB Pravin Rao."},
+
+{q:"31. Whittaker achievement?",options:["First European","First Asian","First American","First solo"],answer:2,exp:"First American on Everest."},
+
+{q:"32. CRPF Valour Day marks?",options:["Kargil","Rezang La","Sardar Post","Vijay"],answer:2,exp:"Battle of Sardar Post."},
+
+{q:"33. CRPF Day?",options:["Apr 7","Apr 8","Apr 9","Apr 10"],answer:2,exp:"Observed April 9."},
+
+{q:"34. Robot Nila location?",options:["Lakshadweep","Andaman","Puducherry","Chandigarh"],answer:2,exp:"Deployed in Puducherry."},
+
+{q:"35. Nila developed by?",options:["Tata","Robo Mirror","DRDO","ISRO"],answer:1,exp:"Developed by Robo Mirror."},
+
+{q:"36. NSDC under?",options:["Labour","Education","Skill Development Ministry","Finance"],answer:2,exp:"MSDE ministry."},
+
+{q:"37. NITI Aayog established?",options:["2012","2014","2015","2017"],answer:2,exp:"Established in 2015."},
+
+{q:"38. NTPC established?",options:["1970","1973","1975","1978"],answer:2,exp:"Established 1975."},
+
+{q:"39. ICAR established?",options:["1925","1927","1929","1931"],answer:2,exp:"Established 1929."},
+
+{q:"40. MGMG launched?",options:["2013","2014","2015","2016"],answer:2,exp:"Launched 2015."}
+
+];
+
+const quizDiv = document.getElementById("quiz");
+
+quizData.forEach((item) => {
+
+let qDiv = document.createElement("div");
+qDiv.classList.add("question");
+
+let qText = document.createElement("p");
+qText.innerHTML = item.q;
+qDiv.appendChild(qText);
+
+item.options.forEach((opt, i) => {
+
+let btn = document.createElement("button");
+btn.innerHTML = opt;
+
+btn.onclick = function(){
+
+if(btn.disabled) return;
+
+attempted++;
+
+let result = document.createElement("p");
+
+if(i === item.answer){
+score++;
+result.innerHTML = "✅ Correct!";
+result.className = "correct";
+}else{
+result.innerHTML = "❌ Wrong! Correct: " + item.options[item.answer] + "<br>Explanation: " + item.exp;
+result.className = "wrong";
+}
+
+qDiv.appendChild(result);
+
+document.getElementById("score").innerHTML = "Score: " + score + " / " + attempted;
+
+Array.from(qDiv.getElementsByTagName("button")).forEach(b => b.disabled = true);
+
+};
+
+qDiv.appendChild(btn);
+
+});
+
+quizDiv.appendChild(qDiv);
+
+});
+
+</script>
+
+</body>
+</html>
